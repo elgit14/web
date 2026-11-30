@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huellitas en Casa | Adopción responsable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#inicio" class="logo">🐾 Huellitas en Casa</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav id="menu" class="menu">
+      <a href="#inicio">Inicio</a><a href="#adoptar">Adoptar</a><a href="#publicar">Publicar</a>
+      <a href="#como">Cómo adoptar</a><a href="#contacto">Contacto</a><a href="#creadores">Creadores</a>
+      <a href="#adoptar" class="btn btn-pink">❤️ Quiero adoptar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <span class="deco d1">🐾</span><span class="deco d2">🦴</span><span class="deco d3">❤️</span>
+      <span class="deco d4">🥣</span><span class="deco d5">🐾</span><span class="deco d6">🦴</span>
+      <div class="hero-text">
+        <p class="slogan">🐾 Una huellita puede cambiar tu vida.</p>
+        <h1>Encuentra un amigo para toda la vida</h1>
+        <p class="lead">Conecta con perros y gatos que buscan un hogar lleno de amor y responsabilidad.</p>
+        <div class="hero-btns">
+          <a href="#adoptar" class="btn btn-white">🐾 Ver mascotas</a>
+          <a href="#publicar" class="btn btn-ghost">📝 Publicar una mascota</a>
+        </div>
+        <ul class="stats">
+          <li><b id="statTotal">25</b> mascotas</li>
+          <li><b id="statDogs">0</b> perros</li>
+          <li><b id="statCats">0</b> gatos</li>
+        </ul>
+      </div>
+      <div class="hero-img">
+        <div class="blob"></div>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Perro dálmata">
+          <ellipse cx="58" cy="150" rx="38" ry="80" fill="#111827" transform="rotate(12 58 150)"/>
+          <ellipse cx="242" cy="150" rx="38" ry="80" fill="#111827" transform="rotate(-12 242 150)"/>
+          <ellipse cx="150" cy="150" rx="88" ry="98" fill="#fff" stroke="#E5E7EB" stroke-width="3"/>
+          <g fill="#111827"><circle cx="120" cy="70" r="12"/><circle cx="188" cy="88" r="9"/><circle cx="98" cy="118" r="7"/><circle cx="205" cy="130" r="6"/><circle cx="118" cy="140" r="11"/><circle cx="150" cy="60" r="6"/></g>
+          <circle cx="182" cy="140" r="11" fill="#fff"/>
+          <g class="eyes"><circle cx="120" cy="142" r="7" fill="#fff"/><circle cx="182" cy="142" r="7" fill="#111827"/><circle cx="120" cy="142" r="4" fill="#111827"/><circle cx="184" cy="140" r="2" fill="#fff"/></g>
+          <ellipse cx="150" cy="190" rx="42" ry="32" fill="#F3F4F6"/>
+          <ellipse cx="150" cy="176" rx="17" ry="12" fill="#111827"/>
+          <path d="M150 188 v14 M150 202 q-14 12 -26 0 M150 202 q14 12 26 0" stroke="#111827" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path class="tongue" d="M136 226 q14 36 28 0 z" fill="#F472B6"/>
+          <rect x="95" y="240" width="110" height="18" rx="9" fill="#7C3AED"/><circle cx="150" cy="262" r="12" fill="#FBBF24"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="adoptar" class="section">
+      <h2>🐾 Mascotas que buscan un hogar</h2>
+      <p class="sub">Filtra, busca y conoce a tu próximo mejor amigo.</p>
+      <div class="filters">
+        <div class="chips" id="chips">
+          <button class="chip active" data-f="todos">Todos</button>
+          <button class="chip" data-f="Perro">🐶 Perros</button>
+          <button class="chip" data-f="Gato">🐱 Gatos</button>
+          <button class="chip" data-f="fav">❤️ Favoritos</button>
+        </div>
+        <input type="search" id="search" placeholder="🔍 Buscar por nombre o ciudad">
+      </div>
+      <div class="carousel">
+        <button class="arrow" id="prev" aria-label="Anterior">←</button>
+        <div class="viewport"><div class="track" id="track"></div></div>
+        <button class="arrow" id="next" aria-label="Siguiente">→</button>
+      </div>
+      <div class="controls"><button class="btn btn-lila" id="prev2">← Anterior</button><span id="counter"></span><button class="btn btn-blue" id="next2">Siguiente →</button></div>
+    </section>
+
+    <section id="publicar" class="section alt">
+      <h2>📝 Publicar una mascota</h2>
+      <p class="sub">Tu publicación aparecerá al instante en el carrusel.</p>
+      <form id="petForm" class="form">
+        <input name="nombre" placeholder="Nombre de la mascota" required maxlength="20">
+        <select name="especie" required><option value="Perro">🐶 Perro</option><option value="Gato">🐱 Gato</option></select>
+        <input name="edad" placeholder="Edad (ej. 2 años)" required maxlength="15">
+        <select name="sexo"><option>Macho</option><option>Hembra</option></select>
+        <input name="lugar" placeholder="Ubicación (ej. Huánuco)" required maxlength="25">
+        <input name="whatsapp" type="tel" class="full" placeholder="📱 Tu WhatsApp (ej. 987654321)" required pattern="[0-9 +]{9,15}" title="Número de WhatsApp: 9 a 15 dígitos">
+        <label class="file">📷 Foto (opcional) <input type="file" name="foto" accept="image/*"></label>
+        <button class="btn btn-lila full" type="submit">🐾 Publicar mascota</button>
+      </form>
+    </section>
+
+    <section id="como" class="section">
+      <h2>Cómo adoptar</h2>
+      <div class="steps">
+        <div class="step"><span>🔍</span><h3>Elige</h3><p>Busca una mascota que encaje con tu estilo de vida.</p></div>
+        <div class="step"><span>💬</span><h3>Contáctanos</h3><p>Envía el formulario y conversamos contigo.</p></div>
+        <div class="step"><span>🏠</span><h3>Conoce y prepara</h3><p>Visita a la mascota y prepara tu hogar.</p></div>
+        <div class="step"><span>❤️</span><h3>Adopta</h3><p>Firma el compromiso y llévala a casa.</p></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section alt">
+      <h2>Contacto</h2>
+      <p class="sub">Cada mascota tiene el WhatsApp de su dueño. Elige una, presiona “Ver información” y escríbele directo.</p>
+      <a href="#adoptar" class="btn btn-blue">🐾 Ver mascotas</a>
+    </section>
+
+    <section id="creadores" class="section">
+      <h2>Creadores</h2>
+      <div class="steps">
+        <div class="step"><span>👩‍💻</span><h3>Integrante 1</h3><p>Cambia este nombre en index.html</p></div>
+        <div class="step"><span>👨‍💻</span><h3>Integrante 2</h3><p>Cambia este nombre en index.html</p></div>
+        <div class="step"><span>🧑‍💻</span><h3>Integrante 3</h3><p>Cambia este nombre en index.html</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>🐾 Huellitas en Casa · Adopción responsable · Proyecto universitario</footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box"><button class="close" id="closeModal" aria-label="Cerrar">✕</button><div id="modalBody"></div></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
